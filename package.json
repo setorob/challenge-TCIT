@@ -1,0 +1,14 @@
+{
+  "name": "challenge-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}

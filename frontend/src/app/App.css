@@ -1,0 +1,168 @@
+/* Material Design 3 baseline color scheme (light) + Roboto. Components read these tokens. */
+:root {
+  --md-sys-color-primary: #6750a4;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #eaddff;
+  --md-sys-color-on-primary-container: #21005d;
+  --md-sys-color-secondary-container: #e8def8;
+  --md-sys-color-surface: #fef7ff;
+  --md-sys-color-on-surface: #1d1b20;
+  --md-sys-color-on-surface-variant: #49454f;
+  --md-sys-color-surface-container-low: #f7f2fa;
+  --md-sys-color-surface-container: #f3edf7;
+  --md-sys-color-surface-container-high: #ece6f0;
+  --md-sys-color-outline: #79747e;
+  --md-sys-color-outline-variant: #cac4d0;
+  --md-sys-color-error: #b3261e;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+  --md-ref-typeface-brand: 'Roboto', system-ui, sans-serif;
+  --md-ref-typeface-plain: 'Roboto', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-ref-typeface-plain);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+h1, h2, p { margin: 0; }
+
+.top-bar { background: var(--md-sys-color-surface-container); padding: 16px 24px; text-align: center; }
+main { max-width: 760px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+
+.card {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15); /* M3 elevation level 1 */
+}
+.card h2 { margin-bottom: 12px; }
+.table-card { padding: 0; overflow: hidden; }
+
+.row { display: flex; gap: 12px; align-items: center; }
+.row md-outlined-text-field { flex: 1; min-width: 0; }
+
+/* <Busy>: a spinner replaces a button while its action runs. Both share one grid cell; the button is
+   only hidden, so the spinner sits exactly where the button was and the layout doesn't move. */
+.busy-slot { display: inline-grid; vertical-align: middle; }
+.busy-slot > * { grid-area: 1 / 1; }
+.busy-slot.busy > :first-child { visibility: hidden; }
+.busy-slot md-circular-progress { place-self: center; --md-circular-progress-size: 36px; }
+
+md-text-button.danger {
+  --md-text-button-label-text-color: var(--md-sys-color-error);
+  --md-text-button-icon-color: var(--md-sys-color-error);
+  --md-text-button-hover-label-text-color: var(--md-sys-color-error);
+  --md-text-button-hover-icon-color: var(--md-sys-color-error);
+  --md-text-button-focus-label-text-color: var(--md-sys-color-error);
+  --md-text-button-focus-icon-color: var(--md-sys-color-error);
+  --md-text-button-pressed-label-text-color: var(--md-sys-color-error);
+  --md-text-button-pressed-icon-color: var(--md-sys-color-error);
+}
+
+/* Fixed column widths: long text doesn't resize columns, it's cut off with "…" (full text in the row's tooltip). */
+.posts { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.posts .col-name { width: 35%; }
+.posts .col-action { width: 170px; }
+.posts th, .posts td { text-align: left; padding: 12px 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.posts th {
+  font: 500 .875rem/1.25rem var(--md-ref-typeface-plain); /* title-small */
+  color: var(--md-sys-color-on-surface-variant);
+  background: var(--md-sys-color-surface-container);
+}
+.posts td { border-top: 1px solid var(--md-sys-color-outline-variant); }
+.posts tbody tr { height: 65px; } /* every row as tall as a row with a button, so filler rows match */
+.posts tr.filler td { border-top-color: transparent; }
+.posts tbody tr:not(.filler):not(:has(> td.empty)):hover { background: var(--md-sys-color-surface-container); }
+.posts th:last-child, .posts td:last-child { text-align: right; }
+/* "No hay información": centered in a row as tall as a full page (5 rows = PAGE_SIZE), so it sits in the middle of the table. */
+.posts tbody td.empty { text-align: center; color: var(--md-sys-color-on-surface-variant); white-space: normal; }
+.posts .empty-icon { --md-icon-size: 56px; opacity: .6; line-height: 0; }
+.posts .empty-title { margin: 8px 0 0; font: 400 1rem/1.5rem var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface); } /* body-large */
+.posts .empty-hint { margin: 4px 0 0; font: 400 .875rem/1.25rem var(--md-ref-typeface-plain); } /* body-medium */
+.posts td.empty md-text-button { margin-top: 8px; }
+.posts tbody tr:has(> td.empty) { height: calc(5 * 65px); }
+
+/* Pagination bar under the table. It fades and slides open when there's more than one page,
+   and fades and collapses when everything fits on one page again (grid rows 0fr <-> 1fr animate the height). */
+.pagination-wrap {
+  display: grid; grid-template-rows: 1fr; opacity: 1;
+  transition: grid-template-rows 250ms cubic-bezier(0.2, 0, 0, 1), opacity 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+.pagination-wrap.collapsed { grid-template-rows: 0fr; opacity: 0; }
+.pagination-clip { min-height: 0; overflow: hidden; } /* lets the row shrink to 0 despite the bar's padding */
+.pagination {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  padding: 4px 8px 4px 16px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.pagination .range { margin-right: auto; }
+
+.loading { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 0; }
+
+.problem {
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 32px 24px;
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+.problem > md-icon { --md-icon-size: 48px; color: var(--md-sys-color-error); }
+
+/* Phones: stacked forms, table rows become cards. */
+@media (max-width: 600px) {
+  .top-bar { padding: 12px 16px; }
+  main { margin: 16px auto; }
+  .row { flex-direction: column; align-items: stretch; }
+  .posts thead { display: none; }
+  .posts, .posts tbody, .posts tr, .posts td { display: block; }
+  .posts tr + tr { border-top: 1px solid var(--md-sys-color-outline-variant); }
+  .posts td { border-top: 0; padding: 6px 16px; white-space: normal; overflow-wrap: anywhere; } /* cards: no hover on phones, show full text */
+  .posts tr { padding: 10px 0; height: auto; }
+  .posts tbody tr:has(> td.empty) { height: auto; }
+  .posts tr.filler { display: none; } /* cards have different heights: no padding rows on phones */
+  .posts td:last-child { width: auto; text-align: left; }
+  .posts td::before {
+    content: attr(data-label); display: block;
+    font: 500 .75rem/1rem var(--md-ref-typeface-plain); /* label-medium */
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .posts td:last-child::before, .posts td.empty::before { content: none; }
+}
+
+/* Toast close (X) button at the top-right corner (Sonner's default is top-left). */
+main [data-sonner-toaster][dir='ltr'] {
+  --toast-close-button-start: unset;
+  --toast-close-button-end: 0;
+  --toast-close-button-transform: translate(35%, -35%);
+}
+
+/* Fade-in when the interface appears: the loading message, the error page, and the cards one after another. */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.card, .loading { animation: fade-in 300ms cubic-bezier(0.2, 0, 0, 1) both; } /* M3 "emphasized decelerate" easing */
+.card.delay-1 { animation-delay: 60ms; }
+.card.delay-2 { animation-delay: 120ms; }
+/* Rows: a new post fades in from above with a short highlight; a deleted post fades out to the right.
+   PostTable listens for animationend to remove the deleted row from the list. */
+@keyframes row-enter {
+  from { opacity: 0; transform: translateY(-6px); background: var(--md-sys-color-primary-container); }
+  60% { opacity: 1; transform: none; background: var(--md-sys-color-primary-container); }
+}
+@keyframes row-leave {
+  to { opacity: 0; transform: translateX(24px); }
+}
+.posts tr.row-enter { animation: row-enter 700ms cubic-bezier(0.2, 0, 0, 1); }
+.posts tr.row-leave { animation: row-leave 300ms cubic-bezier(0.3, 0, 0.8, 0.15) forwards; } /* M3 "emphasized accelerate" */
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .loading { animation: none; }
+  .pagination-wrap { transition: none; }
+  /* Not "none": animationend must still fire so the deleted row gets removed. */
+  .posts tr.row-enter, .posts tr.row-leave { animation-duration: 1ms; }
+}
+
+/* Filled Material Symbols (the font's default is outlined), like the previous SVG icons. */
+md-icon { font-variation-settings: 'FILL' 1; }
