@@ -36,24 +36,19 @@ docker compose up -d
 
 Levanta PostgreSQL 18 en el puerto **55432**, con la base de datos `challenge` (usuario `postgres`, contraseña `postgres`). La tabla `posts` se crea sola cuando arranca la API.
 
-**Opcional: datos de ejemplo.** Después de `npm install` en `backend` (paso 2), cargar 10 posts de ejemplo:
-```
-cd backend
-npm run db:seed
-```
-Solo carga datos si la tabla está vacía, así que no duplica posts. Para empezar de cero: `docker compose down -v`, `docker compose up -d` y volver a ejecutarlo.
-
 ### 2. API (backend)
 
 ```
 cd backend
 npm install
 cp .env.example .env
+npm run db:seed
 npm start
 ```
 
 - En **PowerShell**, usar `Copy-Item .env.example .env` en lugar de `cp`.
-- El archivo `.env` ya apunta a la base de datos de Docker. No hace falta editarlo.
+- El archivo `.env` ya apunta a la base de datos de Docker. No hace falta editarlo. Sin él, la API y el seed se detienen con el mensaje `DATABASE_URL is not set`.
+- `npm run db:seed` es **opcional**: carga 10 posts de ejemplo. Solo carga datos si la tabla está vacía, así que no duplica posts. Para empezar de cero: `docker compose down -v`, `docker compose up -d` y volver a ejecutarlo.
 - Cuando aparece `API on http://localhost:3001`, la API está lista.
 
 ### 3. Frontend
