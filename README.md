@@ -46,7 +46,13 @@ npm run db:seed
 npm start
 ```
 
-- En **PowerShell**, usar `Copy-Item .env.example .env` en lugar de `cp`.
+- El comando para copiar `.env.example` como `.env` depende de la terminal:
+
+  | Terminal | Comando |
+  |---|---|
+  | **cmd** (Símbolo del sistema) | `copy .env.example .env` |
+  | PowerShell, Git Bash, macOS, Linux | `cp .env.example .env` |
+
 - El archivo `.env` ya apunta a la base de datos de Docker. No hace falta editarlo. Sin él, la API y el seed se detienen con el mensaje `DATABASE_URL is not set`.
 - `npm run db:seed` es **opcional**: carga 10 posts de ejemplo. Solo carga datos si la tabla está vacía, así que no duplica posts. Para empezar de cero: `docker compose down -v`, `docker compose up -d` y volver a ejecutarlo.
 - Cuando aparece `API on http://localhost:3001`, la API está lista.
